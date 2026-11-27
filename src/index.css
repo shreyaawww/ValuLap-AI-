@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-main: #080D19;
+    --bg-card: #121B2D;
+    --accent-blue: #38BDF8;
+    --accent-purple: #A78BFA;
+    --accent-teal: #2DD4BF;
+    --text-main: #F8FAFC;
+    --text-secondary: #94A3B8;
+    --border-subtle: #24324B;
+    --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  html {
+    font-family: var(--font-body);
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom utility classes matching the ReValue AI design system */
+.revalue-cta-gradient {
+  background: linear-gradient(120deg, #7C3AED, #38BDF8);
+}
+
+.revalue-cta-gradient:hover {
+  background: linear-gradient(120deg, #8B5CF6, #60A5FA);
+}
+
+.revalue-text-gradient {
+  background: linear-gradient(120deg, #38BDF8, #A78BFA);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.revalue-card {
+  background-color: rgba(18, 27, 45, 0.86);
+  border: 1px solid #24324B;
+  border-radius: 16px;
+}
+
+.revalue-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(36, 50, 75, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(36, 50, 75, 0.22) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Official Google Sign-In Material Button Styling */
+.gsi-material-button {
+  user-select: none;
+  background-color: #131314;
+  background-image: none;
+  border: 1px solid #747775;
+  border-radius: 10px;
+  box-sizing: border-box;
+  color: #E3E3E3;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  height: 40px;
+  letter-spacing: 0.2px;
+  outline: none;
+  overflow: hidden;
+  padding: 0 16px;
+  position: relative;
+  text-align: center;
+  transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+  vertical-align: middle;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gsi-material-button:hover:not(:disabled) {
+  background-color: #1E2430;
+  border-color: #94A3B8;
+}
+
+.gsi-material-button:focus-visible {
+  outline: 2px solid #38BDF8;
+  outline-offset: 2px;
+}
+
+.gsi-material-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.gsi-material-button-content-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.gsi-material-button-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
